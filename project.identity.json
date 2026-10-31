@@ -4,7 +4,7 @@
   "project": {
     "name": "AV Sarees",
     "slug": "av-sarees",
-    "repo": "priyasareesonline-create/AV-Sarees",
+    "repo": "avsareesav-creator/AV-Sarees",
     "branch": "main"
   },
   "site": {
@@ -94,11 +94,11 @@
     "productionHost": "av-sarees.vercel.app"
   },
   "github": {
-    "owner": "priyasareesonline-create",
+    "owner": "avsareesav-creator",
     "repo": "AV-Sarees",
-    "pushAccount": "priyasareesonline-create",
-    "htmlUrl": "https://github.com/priyasareesonline-create/AV-Sarees",
-    "note": "Gabe MCP also created geethasarees15-ops/AV-Sarees (empty). Active push via gh priyasareesonline-create."
+    "pushAccount": "avsareesav-creator",
+    "htmlUrl": "https://github.com/avsareesav-creator/AV-Sarees",
+    "note": "Shop-owned. Priya/THRY repos are templates only \u2014 not owners of this shop."
   },
   "upstash": {
     "redisRestUrl": "",
@@ -115,7 +115,8 @@
   ],
   "template": {
     "key": "priya",
-    "repo": "priyasareesonline-create/Priya-Sarees"
+    "repo": "priyasareesonline-create/Priya-Sarees",
+    "note": "Reference copy source only \u2014 do not ship under this owner."
   },
   "forbidden": {
     "description": "Never use these for this shop's deploys, R2, env, or wrangler login.",
@@ -167,7 +168,8 @@
     "Lex mcp_live: cloudflare, github, vercel, supabase, upstash, resend.",
     "Bria: logo installed, primary #F09000, address/phones rewritten.",
     "Vera: Vercel project av-sarees created on thryco (Hobby). Git link pending.",
-    "Suri/Uri/Remy: shop-owned resources pending under Ori Google account (do not reuse THRY supabase refs)."
+    "Suri/Uri/Remy: shop-owned resources pending under Ori Google account (do not reuse THRY supabase refs).",
+    "GitHub owner is avsareesav-creator (shop Gmail). Priya/THRY used only as template reference."
   ],
   "$schema": "./project.identity.schema.json",
   "workspace": {
