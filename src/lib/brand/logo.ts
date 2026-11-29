@@ -8,8 +8,8 @@ export const BRAND_WORDMARK = "AV Sarees" as const;
  */
 export const BRAND_LOGO = {
   src: "/brand/logo.png",
-  width: 640,
-  height: 640,
+  width: 500,
+  height: 500,
 } as const;
 
 /** Display height (px) by chrome slot — width follows aspect ratio. */

@@ -76,9 +76,9 @@ export const metadata: Metadata = {
     canonical: siteUrl,
   },
   icons: {
-    icon: [{ url: "/images/av-sarees-logo.png", type: "image/png" }],
-    shortcut: ["/images/av-sarees-logo.png"],
-    apple: [{ url: "/images/av-sarees-logo.png", type: "image/png" }],
+    icon: [{ url: "/brand/logo.png", type: "image/png" }],
+    shortcut: ["/brand/logo.png"],
+    apple: [{ url: "/brand/logo.png", type: "image/png" }],
   },
 };
 
