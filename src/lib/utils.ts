@@ -34,6 +34,20 @@ export function supabaseStoragePublicUrl(storagePath: string) {
   return `${base}/storage/v1/object/public/${SUPABASE_MEDIA_BUCKET}/${storagePath}`;
 }
 
+function cdnPointsAtThisSite(base: string) {
+  try {
+    const cdnHost = new URL(base).host.replace(/^www\./, "");
+    const siteRaw = env.NEXT_PUBLIC_SITE_URL?.trim();
+    if (!siteRaw) return false;
+    const siteHost = new URL(
+      siteRaw.includes("://") ? siteRaw : `https://${siteRaw}`,
+    ).host.replace(/^www\./, "");
+    return cdnHost === siteHost;
+  } catch {
+    return false;
+  }
+}
+
 export function r2PublicUrl(key: string) {
   const normalized = key.replace(/^\//, "");
   const encodedKey = normalized
@@ -41,11 +55,13 @@ export function r2PublicUrl(key: string) {
     .map((segment) => encodeURIComponent(segment))
     .join("/");
   const base = env.NEXT_PUBLIC_CDN_URL.replace(/\/$/, "");
-  // Private R2 S3 API host is not a public CDN — serve via app proxy instead.
+  // Private R2, or a CDN URL that is just this website, has no public object
+  // host. Serve the file through the app proxy instead of /uploads/... on the shop.
   if (
     !base ||
     base.includes("r2.cloudflarestorage.com") ||
-    base.includes("amazonaws.com")
+    base.includes("amazonaws.com") ||
+    cdnPointsAtThisSite(base)
   ) {
     return `/api/r2/${encodedKey}`;
   }
